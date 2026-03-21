@@ -30,16 +30,24 @@ def filter_tasks_by_tag(tasks, tag):
     return [t for t in tasks if tag in t.get("tags", [])]
 
 
-def build_quest(chosen_tasks):
+def build_quest(chosen_tasks, sequential=False, devided=False, sequential_list=None, devided_list=None):
     lines = ["\n--- DnD Quest Generator ---\n"]
     lines.append("Tasks:")
+    sequential_added = False
+    devided_added = False
     for i, t in enumerate(chosen_tasks, 1):
         lines.append(f"  {i}. [{t['type'].title()}] {t['tags']} ({t['id']}): {t['description']}")
+        if sequential and sequential_list and t['type'] in sequential_list and not sequential_added:
+            lines.append("    multiple steps")
+            sequential_added = True
+        elif devided and devided_list and t['type'] in devided_list and not devided_added:
+            lines.append("    multiple targets")
+            devided_added = True
 
     return "\n".join(lines)
 
 
-def generate_quest(arc_ending=False):
+def generate_quest(arc_ending=False, sequential=False, devided=False):
     data = load_data(TASK_FILE)
     tcm = load_data(TCM_FILE)
     all_tasks = flatten_entries(data, "tasks")
@@ -86,12 +94,12 @@ def generate_quest(arc_ending=False):
 
         chosen_tasks.append(next_task)
 
-    quest = build_quest(chosen_tasks)
+    quest = build_quest(chosen_tasks, sequential, devided, tcm.get("sequential"), tcm.get("devided"))
     return quest
 
 
 def main():
-    quest = generate_quest()
+    quest = generate_quest(sequential=True, devided=True)
     print(quest)
 
 
