@@ -30,27 +30,38 @@ def filter_tasks_by_tag(tasks, tag):
     return [t for t in tasks if tag in t.get("tags", [])]
 
 
-def build_quest(chosen_tasks, sequential=False, devided=False, sequential_list=None, devided_list=None):
+def build_quest(chosen_tasks, sequential=False, devided=False, sequential_list=None, devided_list=None, alternatives=None, event=None, optionals=None):
     lines = ["\n--- DnD Quest Generator ---\n"]
+    if event:
+        lines.append(f"Event: [{event['type'].title()}] {event['tags']} ({event['id']}): {event['description']}")
+        lines.append("")
     lines.append("Tasks:")
     sequential_added = False
     devided_added = False
     for i, t in enumerate(chosen_tasks, 1):
         lines.append(f"  {i}. [{t['type'].title()}] {t['tags']} ({t['id']}): {t['description']}")
-        if sequential and sequential_list and t['type'] in sequential_list and not sequential_added:
-            lines.append("    multiple steps")
-            sequential_added = True
-        elif devided and devided_list and t['type'] in devided_list and not devided_added:
-            lines.append("    multiple targets")
-            devided_added = True
+        if optionals and i-1 in optionals:
+            opt = optionals[i-1]
+            lines.append(f"    Optional: [{opt['type'].title()}] {opt['tags']} ({opt['id']}): {opt['description']}")
+        if i < len(chosen_tasks)-1:
+            if sequential and sequential_list and t['type'] in sequential_list and not sequential_added:
+                lines.append("    multiple steps")
+                sequential_added = True
+            elif devided and devided_list and t['type'] in devided_list and not devided_added:
+                lines.append("    multiple targets")
+                devided_added = True
+        if alternatives and i in alternatives:
+            alt = alternatives[i]
+            lines.append(f"    Alternative: [{alt['type'].title()}] {alt['tags']} ({alt['id']}): {alt['description']}")
 
     return "\n".join(lines)
 
 
-def generate_quest(arc_ending=False, sequential=False, devided=False):
+def generate_quest(arc_ending=False, sequential=False, devided=False, alternative_task=False, event=False, optional_task=False):
     data = load_data(TASK_FILE)
     tcm = load_data(TCM_FILE)
     all_tasks = flatten_entries(data, "tasks")
+    all_events = flatten_entries(data, "events") if "events" in data else []
 
     # Choose first task randomly
     first_task = pick_random_task(all_tasks)
@@ -94,12 +105,43 @@ def generate_quest(arc_ending=False, sequential=False, devided=False):
 
         chosen_tasks.append(next_task)
 
-    quest = build_quest(chosen_tasks, sequential, devided, tcm.get("sequential"), tcm.get("devided"))
+    alternatives = {}
+    if alternative_task:
+        # Pick 1 or 2 tasks to find alternatives for (positions 1 and 2)
+        num_alt = random.choice([1, 2])
+        positions = [1, 2]
+        random.shuffle(positions)
+        for pos in positions[:num_alt]:
+            if pos < len(chosen_tasks):
+                prev_type = chosen_tasks[pos-1]["type"]
+                next_type = chosen_tasks[pos+1]["type"] if pos+1 < len(chosen_tasks) else None
+                current_type = chosen_tasks[pos]["type"]
+                
+                # Find alternative types
+                possible_alt_types = [t for t in get_possible_next_types(tcm, prev_type) 
+                                    if t != current_type and (next_type is None or next_type in get_possible_next_types(tcm, t))]
+                if possible_alt_types:
+                    alt_type = random.choice(possible_alt_types)
+                    alt_tasks = [t for t in all_tasks if t["type"] == alt_type]
+                    if alt_tasks:
+                        alternatives[pos] = random.choice(alt_tasks)
+
+    chosen_event = None
+    if event and all_events:
+        chosen_event = pick_random_task(all_events)
+
+    optionals = {}
+    if optional_task:
+        # Add optional task to 1st or 2nd task
+        pos = random.choice([0, 1])
+        optionals[pos] = pick_random_task(all_tasks)
+
+    quest = build_quest(chosen_tasks, sequential, devided, tcm.get("sequential"), tcm.get("devided"), alternatives, chosen_event, optionals)
     return quest
 
 
 def main():
-    quest = generate_quest(sequential=True, devided=True)
+    quest = generate_quest(sequential=True, devided=True, alternative_task=True, event=True, optional_task=True)
     print(quest)
 
 
