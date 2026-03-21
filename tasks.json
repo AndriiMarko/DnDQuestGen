@@ -1,0 +1,166 @@
+{
+  "tasks": {
+    "intel": [
+      {"id": 1, "tags": ["person"], "description": "Gather information about someone's goals."},
+      {"id": 2, "tags": ["person"], "description": "Gather information about someone's motives."},
+      {"id": 3, "tags": ["person"], "description": "Gather information about someone's connections."},
+      {"id": 4, "tags": ["person"], "description": "Gather information about someone's secret."},
+      {"id": 5, "tags": ["person"], "description": "Gather information about someone's whereabouts."},
+      {"id": 6, "tags": ["tech"], "description": "Gather information about technology."},
+      {"id": 7, "tags": ["tech"], "description": "Gather information about processes."},
+      {"id": 8, "tags": ["magic", "event"], "description": "Gather information about magic."},
+      {"id": 9, "tags": ["event"], "description": "Gather information about events."},
+      {"id": 10, "tags": ["crime"], "description": "Investigate crime."},
+      {"id": 11, "tags": ["crime", "event"], "description": "Investigate an event."},
+      {"id": 12, "tags": ["crime"], "description": "Investigate a murder."},
+      {"id": 13, "tags": ["crime", "event", "person"], "description": "Investigate a disappearance."},
+      {"id": 14, "tags": ["crime", "person"], "description": "Investigate a kidnapping."},
+      {"id": 15, "tags": ["crime", "event"], "description": "Investigate diversion."},
+      {"id": 16, "tags": ["event"], "description": "Decipher intel."},
+      {"id": 17, "tags": ["location"], "description": "Survey location."},
+      {"id": 18, "tags": ["location", "event"], "description": "Survey event location."},
+      {"id": 19, "tags": ["person"], "description": "Spy on a person."},
+      {"id": 20, "tags": ["monster"], "description": "Spy on a monster."},
+      {"id": 21, "tags": ["location", "event"], "description": "Oversee location."},
+      {"id": 22, "tags": ["object", "event"], "description": "Oversee object."},
+      {"id": 23, "tags": ["military", "event"], "description": "Scout enemy forces."}
+    ],
+    "search": [
+      {"id": 24, "tags": ["location", "object"], "description": "Find an object."},
+      {"id": 25, "tags": ["location", "person"], "description": "Find a person."},
+      {"id": 26, "tags": ["location"], "description": "Find a hidden pass."},
+      {"id": 27, "tags": ["location"], "description": "Find a secret room."},
+      {"id": 28, "tags": ["location", "event"], "description": "Find a location."},
+      {"id": 29, "tags": ["location", "military"], "description": "Find a route."}
+    ],
+    "get_from": [
+      {"id": 30, "tags": ["person"], "description": "Save a person from captivity."},
+      {"id": 31, "tags": ["person"], "description": "Save a group from captivity."},
+      {"id": 32, "tags": ["object"], "description": "Steal an object."}
+    ],
+    "delivery": [
+      {"id": 33, "tags": ["person"], "description": "Deliver a message."},
+      {"id": 34, "tags": ["object"], "description": "Deliver an object."},
+      {"id": 35, "tags": ["person"], "description": "Escort a VIP."},
+      {"id": 36, "tags": ["person"], "description": "Escort a group."},
+      {"id": 37, "tags": ["person"], "description": "Convoy a prisoner."},
+      {"id": 38, "tags": ["monster"], "description": "Convoy a monster."}
+    ],
+    "travel": [
+      {"id": 39, "tags": ["location"], "description": "Travel to a location."},
+      {"id": 40, "tags": ["location", "event", "military"], "description": "Infiltrate."},
+      {"id": 41, "tags": ["location", "event", "military", "monster"], "description": "Run from something."},
+      {"id": 42, "tags": ["location", "event"], "description": "Survive."}
+    ],
+    "defend": [
+      {"id": 43, "tags": ["location"], "description": "Defend a location."},
+      {"id": 44, "tags": ["person"], "description": "Defend a person."},
+      {"id": 45, "tags": ["object"], "description": "Defend an object."},
+      {"id": 46, "tags": ["location", "event", "person"], "description": "Defend against an event."},
+      {"id": 47, "tags": ["monster", "event"], "description": "Defend against a monster."},
+      {"id": 48, "tags": ["person", "event"], "description": "Secure a prisoner."}
+    ],
+    "attack": [
+      {"id": 49, "tags": ["location"], "description": "Capture a location."},
+      {"id": 50, "tags": ["person", "military"], "description": "Kill a person."},
+      {"id": 51, "tags": ["object"], "description": "Destroy an object."},
+      {"id": 52, "tags": ["location", "object", "military"], "description": "Destroy a large object."},
+      {"id": 53, "tags": ["monster"], "description": "Hunt a monster."},
+      {"id": 54, "tags": ["person", "military"], "description": "Attack enemies."}
+    ],
+    "political": [
+      {"id": 55, "tags": ["person"], "description": "Negotiate with a person."},
+      {"id": 56, "tags": ["person", "military"], "description": "Unite."},
+      {"id": 57, "tags": ["person", "military"], "description": "Destroy unity."},
+      {"id": 58, "tags": ["person"], "description": "Gain reputation or status."},
+      {"id": 59, "tags": ["person", "crime"], "description": "Defend honor, restore reputation."}
+    ],
+    "activity": [
+      {"id": 60, "tags": ["person"], "description": "Train a person."},
+      {"id": 61, "tags": ["person"], "description": "Learn."},
+      {"id": 62, "tags": ["object", "tech"], "description": "Create an object."},
+      {"id": 63, "tags": ["object", "tech"], "description": "Build a large object."},
+      {"id": 64, "tags": ["object", "tech"], "description": "Grow plants or animals."},
+      {"id": 65, "tags": ["object", "tech"], "description": "Gather components."},
+      {"id": 66, "tags": ["magic", "event"], "description": "Perform a ritual."},
+      {"id": 67, "tags": ["tech", "event"], "description": "Operate a mechanism."},
+      {"id": 68, "tags": ["event"], "description": "Perform on stage."},
+      {"id": 69, "tags": ["event"], "description": "Play a game."},
+      {"id": 70, "tags": ["tech", "military"], "description": "Make money."},
+      {"id": 71, "tags": ["event"], "description": "Participate in a tournament."},
+      {"id": 72, "tags": ["person", "event"], "description": "Fight in a duel."}
+    ]
+  },
+  "events": {
+    "military": [
+      {"id": 73, "tags": ["military", "person", "object"], "description": "Ambush."},
+      {"id": 74, "tags": ["military", "person", "object", "location"], "description": "Raid."},
+      {"id": 75, "tags": ["military", "person", "crime"], "description": "Murder attempt."},
+      {"id": 76, "tags": ["military", "person", "crime"], "description": "Murder."},
+      {"id": 77, "tags": ["military", "location"], "description": "War."},
+      {"id": 78, "tags": ["military", "location"], "description": "Occupation."},
+      {"id": 79, "tags": ["military", "location"], "description": "Revolt."},
+      {"id": 80, "tags": ["military", "person", "location"], "description": "Escape from the prison."},
+      {"id": 81, "tags": ["military", "location"], "description": "Civil war."},
+      {"id": 82, "tags": ["monster", "location"], "description": "Monster attack."},
+      {"id": 83, "tags": ["military", "person", "object", "location", "crime"], "description": "Crime."},
+      {"id": 84, "tags": ["military", "person", "object", "location", "crime"], "description": "Series of crimes."}
+    ],
+    "catastrophe": [
+      {"id": 85, "tags": ["magic", "tech", "monster", "location"], "description": "Meteor strike."},
+      {"id": 86, "tags": ["magic", "tech", "monster", "location"], "description": "Earthquake."},
+      {"id": 87, "tags": ["magic", "tech", "monster", "location"], "description": "Volcano eruption."},
+      {"id": 88, "tags": ["magic", "tech", "monster", "location"], "description": "Tsunami."},
+      {"id": 89, "tags": ["magic", "tech", "monster", "location"], "description": "Flood."},
+      {"id": 90, "tags": ["magic", "tech", "monster", "location"], "description": "Landslide."},
+      {"id": 91, "tags": ["magic", "tech", "monster", "location"], "description": "Earth crack."},
+      {"id": 92, "tags": ["magic", "tech", "monster", "location"], "description": "Blizzard."},
+      {"id": 93, "tags": ["magic", "tech", "monster", "location"], "description": "Extreme heat."},
+      {"id": 94, "tags": ["magic", "tech", "monster", "location"], "description": "Extreme cold."}
+    ],
+    "curses_diseases": [
+      {"id": 95, "tags": ["magic", "tech", "monster", "location", "military"], "description": "Diseases."},
+      {"id": 96, "tags": ["magic", "tech", "monster", "location", "object", "person"], "description": "Curse."},
+      {"id": 97, "tags": ["magic", "tech", "location", "object"], "description": "Poisoned environment."},
+      {"id": 98, "tags": ["magic", "tech", "monster", "location", "military", "object"], "description": "Mutation."},
+      {"id": 99, "tags": ["magic", "tech", "monster", "location", "military"], "description": "Dead rising."},
+      {"id": 100, "tags": ["magic", "monster", "location"], "description": "Vampire infection."},
+      {"id": 101, "tags": ["magic", "monster", "location"], "description": "Lycantropy infection."}
+    ],
+    "political": [
+      {"id": 102, "tags": ["location", "military"], "description": "Evil alliance."},
+      {"id": 103, "tags": ["location", "military", "person"], "description": "Political conflict."},
+      {"id": 104, "tags": ["location", "military"], "description": "Civil conflict."},
+      {"id": 105, "tags": ["location", "military", "person"], "description": "Tyrant came to power."}
+    ],
+    "magical": [
+      {"id": 106, "tags": ["magic", "person", "object", "monster"], "description": "Prophecy."},
+      {"id": 107, "tags": ["magic", "person", "object", "monster", "location"], "description": "Portal opened."},
+      {"id": 108, "tags": ["magic", "person", "object", "monster", "location"], "description": "Space anomaly."},
+      {"id": 109, "tags": ["magic", "person", "object", "monster", "location"], "description": "Time anomaly."},
+      {"id": 110, "tags": ["magic", "person", "object", "monster", "location"], "description": "Temperature anomaly."},
+      {"id": 111, "tags": ["magic", "person", "object", "monster", "location"], "description": "Unstable magic."},
+      {"id": 112, "tags": ["magic", "person", "object"], "description": "Body swap."},
+      {"id": 113, "tags": ["magic", "person", "object", "monster", "location"], "description": "Magical barrier appears."}
+    ]
+  },
+  "personal_hooks": [
+    {"id": 114, "tags": ["event"], "description": "Character participated in an event."},
+    {"id": 115, "tags": ["person"], "description": "Character has a relationship with someone."},
+    {"id": 116, "tags": ["location"], "description": "Character has a connection to a location."},
+    {"id": 117, "tags": ["object"], "description": "Character has a connection to an object."},
+    {"id": 118, "tags": ["object"], "description": "Character needs to obtain an object."},
+    {"id": 119, "tags": ["military"], "description": "Character can achieve status."},
+    {"id": 120, "tags": ["crime", "magic", "tech", "military", "object"], "description": "Character has expertise in this field."},
+    {"id": 121, "tags": ["military", "person"], "description": "Character can get revenge."},
+    {"id": 123, "tags": ["military", "tech", "person", "object", "magic"], "description": "Character can achieve knowledge."},
+    {"id": 124, "tags": ["person"], "description": "Character can improve a relationship."},
+    {"id": 125, "tags": [], "description": "Character can gain fortune."},
+    {"id": 126, "tags": ["person"], "description": "Character has a request from someone."},
+    {"id": 127, "tags": ["military"], "description": "Character has a request from a patron."},
+    {"id": 128, "tags": ["military", "person"], "description": "Character confronts a rival."},
+    {"id": 129, "tags": ["military", "person"], "description": "Character confronts an old enemy."},
+    {"id": 130, "tags": ["magic"], "description": "Character has magical abilities connected to an issue."}
+  ]
+
+}

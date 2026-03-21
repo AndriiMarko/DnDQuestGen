@@ -1,0 +1,17 @@
+{
+    "tasks_connectivity": {
+        "intel": ["intel", "search", "get_from", "travel", "defend", "attack", "political", "activity"],
+        "search": ["get_from", "delivery", "defend", "attack", "political", "activity"],
+        "get_from": ["intel", "delivery", "defend", "attack", "political", "activity"],
+        "delivery": ["delivery", "defend", "political", "activity"],
+        "travel": ["intel", "search", "get_from", "delivery", "defend", "attack", "political", "activity"],
+        "defend": ["delivery", "defend", "attack", "political", "activity"],
+        "attack": ["intel", "delivery", "defend", "attack", "political", "activity"],
+        "political": ["intel", "search", "get_from", "delivery", "travel", "defend", "attack", "political", "activity"],
+        "activity": ["delivery", "defend", "attack", "political", "activity"]
+    },
+    "devided": ["intel", "search", "get_from", "attack", "political", "activity"],
+    "sequential": ["intel", "search", "get_from", "travel", "defend", "attack", "political", "activity"],
+    "quest_endings": ["get_from", "delivery", "defend", "attack", "political"],
+    "arc_endings": ["defend", "attack"]
+}
