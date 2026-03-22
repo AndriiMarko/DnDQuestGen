@@ -49,6 +49,9 @@ def build_quest(chosen_tasks, sequential=False, devided=False, sequential_list=N
                 devided_added = True
         lines.append(f"  {i} {t['description']}{sufix}")
 
+        if t.get("personal_hook"):
+            lines.append(f"    Personal hook: {t['personal_hook']['description']}")
+
         if alternatives and i in alternatives:
             alt = alternatives[i]
             lines.append(f"    Alternative: {alt['description']}")
@@ -60,7 +63,7 @@ def build_quest(chosen_tasks, sequential=False, devided=False, sequential_list=N
     return "\n".join(lines)
 
 
-def generate_quest( tasks_number=3, arc_ending=False, sequential=False, devided=False, alternative_task=False, event=False, optional_task=False):
+def generate_quest( tasks_number=3, arc_ending=False, sequential=False, devided=False, alternative_task=False, event=False, optional_task=False, personal_hook=False):
     data = load_data(TASK_FILE)
     tcm = load_data(TCM_FILE)
     all_tasks = flatten_entries(data, "tasks")
@@ -144,6 +147,13 @@ def generate_quest( tasks_number=3, arc_ending=False, sequential=False, devided=
                     if alt_tasks:
                         alternatives[pos] = random.choice(alt_tasks)
 
+    # Assign a personal hook to one of the chosen tasks (if requested)
+    if personal_hook and data.get("personal_hooks"):
+        hook = pick_random_task(data["personal_hooks"])
+        if chosen_tasks:
+            target_index = random.randrange(len(chosen_tasks))
+            chosen_tasks[target_index]["personal_hook"] = hook
+
     optionals = {}
     if optional_task:
         # Add optional task to 1st or 2nd task
@@ -155,7 +165,13 @@ def generate_quest( tasks_number=3, arc_ending=False, sequential=False, devided=
 
 
 def main():
-    quest = generate_quest(tasks_number=3, sequential=True, devided=True, alternative_task=False, event=True, optional_task=True)
+    quest = generate_quest(tasks_number=3,
+                           sequential=True,
+                           devided=True,
+                           alternative_task=False,
+                           event=True,
+                           optional_task=True,
+                           personal_hook=False)
     print(quest)
 
 
