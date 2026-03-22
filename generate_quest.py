@@ -74,7 +74,7 @@ def generate_quest( tasks_number=3, arc_ending=False, sequential=False, devided=
         chosen_event = pick_random_task(all_events)
 
     # Optionally filter by tag from event
-    if random.choice([True, False]):  # 50% chance
+    if random.choice([True, False]) and chosen_event:  # 50% chance
         prev_tags = chosen_event.get("tags", [])
         if prev_tags:
             tag = random.choice(prev_tags)
