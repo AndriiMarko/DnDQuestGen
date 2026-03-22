@@ -70,8 +70,8 @@
     ],
     "political": [
       {"id": 55, "tags": ["person"], "description": "Negotiate with a person."},
-      {"id": 56, "tags": ["person", "military"], "description": "Unite."},
-      {"id": 57, "tags": ["person", "military"], "description": "Destroy unity."},
+      {"id": 56, "tags": ["person", "military"], "description": "Unite factions."},
+      {"id": 57, "tags": ["person", "military"], "description": "Destroy unity between factions."},
       {"id": 58, "tags": ["person"], "description": "Gain reputation or status."},
       {"id": 59, "tags": ["person", "crime"], "description": "Defend honor, restore reputation."}
     ],
